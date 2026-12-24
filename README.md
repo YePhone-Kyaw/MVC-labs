@@ -7,3 +7,4 @@ Practice labs for learning ASP.NET Core MVC.
 |-----|-------|
 | Lab1 | ViewData, ViewBag, TempData & Session Variables |
 | Lab2 | Models & Strongly-Typed Views |
+| Lab3 | Model Binders |

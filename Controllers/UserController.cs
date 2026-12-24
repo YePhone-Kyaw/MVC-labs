@@ -1,8 +1,26 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using MVC_Labs.Models;
 
 namespace MVC_Labs.Controllers
 {
+    public class UserBinder : IModelBinder
+    {
+        public Task BindModelAsync(ModelBindingContext bindingContext)
+        {
+            var form = bindingContext.HttpContext.Request.Form;
+
+            var obj = new User
+            {
+                UserCode = form["txtUserCode"],
+                UserName = form["txtUserName"],
+            };
+
+            bindingContext.Result = ModelBindingResult.Success(obj);
+
+            return Task.CompletedTask;         
+        }
+    }
     public class UserController : Controller
     {
         public IActionResult LoadUser()
@@ -15,7 +33,8 @@ namespace MVC_Labs.Controllers
             return View("EnterUser");
         }
 
-        public IActionResult Submit(User user)
+        [HttpPost]
+        public IActionResult Submit([ModelBinder(typeof(UserBinder))] User user)
         {
             return View("LoadUser", user);
         }
